@@ -1,6 +1,11 @@
 import express, { Request, Response } from "express";
 import { Router } from "express";
-import { createUser, getUsers, loginUser } from "../controllers/userController";
+import {
+  createUser,
+  getUsers,
+  googleAuth,
+  loginUser,
+} from "../controllers/userController";
 import { body } from "express-validator";
 import { validateMiddleware } from "../middleware/validateMiddleware";
 const router: Router = express.Router();
@@ -34,9 +39,8 @@ router.post(
       .trim(),
   ],
   validateMiddleware,
-  
+
   createUser
-  
 );
 
 router.post(
@@ -56,4 +60,22 @@ router.post(
   validateMiddleware,
   loginUser
 );
+
+// google auth route
+router.post(
+  "/auth",
+  [
+    body("token")
+      .notEmpty()
+      .withMessage("Token is required")
+      .isString()
+      .withMessage("Token must be a string")
+      .isLength({ min: 10 })
+      .withMessage("Token must be at least 10 characters long")
+      .trim(),
+  ],
+  validateMiddleware,
+  googleAuth
+);
+
 export default router;

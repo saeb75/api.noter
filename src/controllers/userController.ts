@@ -80,3 +80,36 @@ export const loginUser = AsyncHandler(async (req: Request, res: Response) => {
     return;
   }
 });
+
+export const googleAuth = AsyncHandler(async (req: Request, res: Response) => {
+  const { token } = req.body;
+  if (!token) {
+    res.status(400).json({ message: "Token is required" });
+    return;
+  }
+
+  try {
+    const response = await axios.post(
+      `${BASE_URL}/api/auth/google`,
+      { token },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    if (response.status >= 200 && response.status < 300) {
+      res.status(200).json({
+        message: "Google authentication successful",
+        data: response.data,
+      });
+    } else {
+      res.status(400).json({ message: "Google authentication failed" });
+      return;
+    }
+  } catch (error: any) {
+    res.status(400).json({ message: error.response.data.message });
+    return;
+  }
+});

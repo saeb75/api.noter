@@ -49,6 +49,7 @@ export const authMiddleware = AsyncHandler(
     }
 
     let decoded: JWTPayload;
+
     try {
       decoded = jwt.verify(token, JWT_SECRET) as JWTPayload;
     } catch {
