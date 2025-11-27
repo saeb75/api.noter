@@ -76,6 +76,8 @@ const noteController = {
         return;
       }
       try {
+        console.log("youtubeUrl", youtubeUrl);
+        console.log("filename", filename);
         //1. validate the youtube url
         if (!(await youtubeServices.validateYoutubeUrl(youtubeUrl))) {
           const response = {

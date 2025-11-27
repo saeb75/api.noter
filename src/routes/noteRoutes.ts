@@ -40,6 +40,7 @@ const upload = multer({
 
 const router: Router = express.Router();
 router.route("/").get((req: Request, res: Response) => {
+  console.log("Hello bitch welcome to the notes route");
   res.send("Hello bitch welcome to the notes route");
 });
 

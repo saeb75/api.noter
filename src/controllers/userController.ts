@@ -82,6 +82,7 @@ export const loginUser = AsyncHandler(async (req: Request, res: Response) => {
 });
 
 export const googleAuth = AsyncHandler(async (req: Request, res: Response) => {
+  console.log('start google auth proccess')
   const { token } = req.body;
   if (!token) {
     res.status(400).json({ message: "Token is required" });
