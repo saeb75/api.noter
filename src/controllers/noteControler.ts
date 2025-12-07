@@ -111,6 +111,7 @@ const noteController = {
         const record = {
           users_permissions_user: authReq.user.id,
           title: videoInfo.title,
+          icon: "😊" as string,
           description: `YouTube video: ${youtubeUrl}`,
           state: "PROCESSING" as GenerationState,
           transcript: "",
@@ -179,6 +180,7 @@ const noteController = {
         const doneRecord = {
           users_permissions_user: authReq.user.id,
           title: videoInfo.title,
+          icon: summaryResult.emoji as string,
           description: `YouTube video: ${youtubeUrl}`,
           input_link: youtubeUrl,
           state: "SUCCESS" as GenerationState,
@@ -190,6 +192,7 @@ const noteController = {
         const failedRecord = {
           users_permissions_user: authReq.user.id,
           title: videoInfo.title,
+          icon: "😊" as string,
           description: `YouTube video: ${youtubeUrl}`,
           input_link: youtubeUrl,
           state: "FAILED" as GenerationState,
@@ -237,6 +240,7 @@ const noteController = {
             fileSize,
             duration: videoInfo.duration,
             transcription: transcriptionResult.text,
+            icon: summaryResult.emoji as string,
             summary: summaryResult.summary,
             keyPoints: summaryResult.keyPoints,
             generationId: generationId as string,
@@ -257,6 +261,7 @@ const noteController = {
               summary: "",
               flash_cards: null,
               type: "YOUTUBE" as GenerationType,
+              icon: "",
             },
             generationId
           );
@@ -372,6 +377,7 @@ const noteController = {
       const record = {
         users_permissions_user: authReq.user.id,
         title: filename || originalName,
+        icon: "😊" as string,
         description: description || "",
         state: "PROCESSING" as GenerationState,
         transcript: "",
@@ -443,7 +449,7 @@ const noteController = {
       const successRecord = {
         users_permissions_user: authReq.user.id,
         title: summaryResult.title,
-
+        icon: summaryResult.emoji as string,
         description: description || "",
         state: "SUCCESS" as GenerationState,
         transcript: transcriptionResult.text,
@@ -456,7 +462,7 @@ const noteController = {
       const failedRecord = {
         users_permissions_user: authReq.user.id,
         title: filename || originalName,
-
+        icon: "😊" as string,
         description: description || "",
         state: "FAILED" as GenerationState,
         transcript: "",
@@ -504,6 +510,7 @@ const noteController = {
         data: {
           audioUrl: uploadResult.audioUrl,
           s3Key: uploadResult.s3Key,
+          icon: summaryResult.emoji as string,
           fileName: finalFilename,
           fileSize,
           duration: 0,
@@ -520,6 +527,7 @@ const noteController = {
         const failedRecord = {
           users_permissions_user: authReq.user.id,
           title: filename || "Unknown",
+          icon: "😊" as string,
           description: description || "",
           state: "FAILED" as GenerationState,
           transcript: "",
@@ -625,6 +633,7 @@ const noteController = {
       const record = {
         users_permissions_user: authReq.user.id,
         title: filename || originalName,
+        icon: "😊" as string,
         description: description || "",
         state: "PROCESSING" as GenerationState,
         transcript: "",
@@ -693,6 +702,7 @@ const noteController = {
       const successRecord = {
         users_permissions_user: authReq.user.id,
         title: filename || originalName,
+        icon: summaryResult.emoji as string,
         description: description || "",
         state: "SUCCESS" as GenerationState,
         transcript: transcriptionResult.text,
@@ -704,6 +714,7 @@ const noteController = {
       const failedRecord = {
         users_permissions_user: authReq.user.id,
         title: filename || originalName,
+        icon: "😊" as string,
         description: description || "",
         state: "FAILED" as GenerationState,
         transcript: "",
@@ -750,6 +761,7 @@ const noteController = {
           audioUrl: uploadResult.audioUrl,
           s3Key: uploadResult.s3Key,
           fileName: finalFilename,
+          icon: summaryResult.emoji as string,
           fileSize,
           duration: 0,
           transcription: transcriptionResult.text,
@@ -765,6 +777,7 @@ const noteController = {
         const failedRecord = {
           users_permissions_user: authReq.user.id,
           title: filename || "Unknown",
+          icon: "😊" as string,
           description: description || "",
           state: "FAILED" as GenerationState,
           transcript: "",

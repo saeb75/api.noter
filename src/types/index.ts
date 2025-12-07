@@ -32,6 +32,7 @@ export interface CreateGenerationRequest {
   users_permissions_user: string;
   title: string;
   description: string;
+  icon: string;
   transcript: string;
   summary: string;
   flash_cards: string | null;
@@ -45,6 +46,7 @@ export interface Generation {
   title: string;
   description: string;
   transcript: string;
+  icon: string;
   summary: string;
   flash_cards: string | null;
   input_link: string;
@@ -75,6 +77,7 @@ export interface YoutubeToAudioResponse {
     audioUrl: string;
     s3Key: string;
     fileName: string;
+    icon: string;
     fileSize?: number;
     duration?: number;
     transcription?: string;

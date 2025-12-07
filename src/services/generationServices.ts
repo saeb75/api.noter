@@ -12,6 +12,7 @@ export const generationServices = {
         users_permissions_user: data.users_permissions_user,
         title: data.title,
         description: data.description,
+        icon: data.icon,
         state: data.state,
         transcript: data.transcript,
         summary: data.summary,
@@ -46,6 +47,7 @@ export const generationServices = {
       const localGeneration = {
         id: Date.now().toString(),
         users_permissions_user: data.users_permissions_user,
+        icon: data.icon,
         title: data.title,
         description: data.description,
         state: "PROCESSING",
@@ -71,6 +73,7 @@ export const generationServices = {
         users_permissions_user: updateData.users_permissions_user,
         title: updateData.title,
         description: updateData.description,
+        icon: updateData.icon,
         state: updateData.state,
         transcript: updateData.transcript,
         summary: updateData.summary,
